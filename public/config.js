@@ -8,7 +8,7 @@
 window.AppConfig = {
     // 1. INFORMACIÓN DEL NEGOCIO
     businessName: "AEJ Streaming",
-    whatsappNumber: "573202497850", // Código de país + número, sin espacios ni el signo +
+    whatsappNumber: "573138215119", // Código de país + número, sin espacios ni el signo +
     comboDiscountPerItem: 2000,     // Descuento por cada producto adicional en el carrito
 
     // 2. SEO Y METADATOS (Afecta cómo se ve tu web en Google y al compartir enlaces)
