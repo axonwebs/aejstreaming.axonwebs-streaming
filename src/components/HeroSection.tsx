@@ -1,6 +1,15 @@
 import { motion } from "framer-motion";
-import { ChevronDown, Sparkles, Star } from "lucide-react";
-import { BUSINESS_NAME } from "@/data/products";
+import { ChevronDown, Zap, ShieldCheck, Headphones, MessageCircle } from "lucide-react";
+import { BUSINESS_NAME, WHATSAPP_NUMBER, products } from "@/data/products";
+
+const puntos = [
+  { icon: Zap, texto: "Entrega\nen minutos" },
+  { icon: ShieldCheck, texto: "100%\noriginales" },
+  { icon: Headphones, texto: "Soporte\nWhatsApp" },
+];
+
+// Los logos redondos salen de las imágenes del catálogo (una por plataforma).
+const logos = Array.from(new Set(products.map((p) => p.imageUrl).filter((u): u is string => !!u))).slice(0, 8);
 
 const HeroSection = () => {
   const scrollToCatalog = () => {
@@ -8,132 +17,81 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-      {/* Background layers */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-secondary/20" />
+    <section className="relative overflow-hidden pt-24 pb-6 px-4 text-center">
+      {/* Fondo: resplandor azul y líneas inclinadas */}
+      <div className="absolute inset-0 bg-[radial-gradient(70%_45%_at_50%_22%,hsla(220,80%,32%,0.4),transparent_70%),radial-gradient(50%_30%_at_50%_100%,hsla(220,80%,25%,0.33),transparent)]" />
+      <div className="absolute inset-0 opacity-70 [background:repeating-linear-gradient(115deg,transparent_0_38px,hsla(217,100%,56%,0.07)_38px_39px)]" />
 
-      {/* Gold diagonal lines decoration (inspired by reference) */}
-      <div className="absolute inset-0 overflow-hidden opacity-[0.03]">
-        <div className="absolute top-0 left-1/4 w-px h-full bg-primary rotate-12 origin-top" />
-        <div className="absolute top-0 right-1/4 w-px h-full bg-primary -rotate-12 origin-top" />
-        <div className="absolute top-0 left-1/3 w-px h-full bg-primary rotate-6 origin-top" />
-        <div className="absolute top-0 right-1/3 w-px h-full bg-primary -rotate-6 origin-top" />
-      </div>
-
-      {/* Gold particles */}
-      <div className="absolute inset-0 overflow-hidden">
-        {[...Array(30)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute rounded-full"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              width: `${1 + Math.random() * 3}px`,
-              height: `${1 + Math.random() * 3}px`,
-              background: `hsla(43, 72%, ${50 + Math.random() * 30}%, ${0.15 + Math.random() * 0.2})`,
-            }}
-            animate={{
-              y: [0, -40, 0],
-              opacity: [0.1, 0.5, 0.1],
-              scale: [1, 1.5, 1],
-            }}
-            transition={{
-              duration: 3 + Math.random() * 3,
-              repeat: Infinity,
-              delay: Math.random() * 3,
-            }}
-          />
-        ))}
-      </div>
-
-
-      <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
-        {/* Logo */}
+      <div className="relative z-10 max-w-3xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="mb-8"
+          transition={{ duration: 0.9, ease: "easeOut" }}
+          className="mx-auto w-44 h-44 md:w-56 md:h-56 rounded-full overflow-hidden shadow-[0_0_60px_hsla(217,100%,56%,0.65),0_0_120px_hsla(217,100%,56%,0.28)]"
         >
-          <div className="relative inline-flex items-center justify-center">
-            <div className="w-40 h-40 md:w-52 md:h-52 rounded-full overflow-hidden mx-auto">
-              <img
-                src={window.AppConfig.logoUrl}
-                alt={BUSINESS_NAME}
-                className="w-full h-full object-cover scale-[1.3]"
-              />
-            </div>
-          </div>
+          <img src={window.AppConfig.logoUrl} alt={BUSINESS_NAME} className="w-full h-full object-cover" />
         </motion.div>
 
-        {/* Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-        >
-          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-primary/30 bg-primary/5 mb-6">
-            <Sparkles className="w-4 h-4 text-primary" />
-            <span className="text-sm font-body text-primary tracking-wider uppercase">Originales · Estables</span>
-          </div>
-        </motion.div>
-
-        {/* Title */}
         <motion.h1
-          className="font-display text-4xl md:text-6xl lg:text-7xl font-bold mb-4 tracking-tight"
-          initial={{ opacity: 0, y: 30 }}
+          className="font-display text-5xl md:text-7xl font-bold italic uppercase leading-[0.95] mt-5"
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
+          transition={{ duration: 0.7, delay: 0.2 }}
         >
-          <span className="text-foreground">Tu Entretenimiento</span>
+          Streaming premium,
           <br />
-          <span className="text-gradient-gold">Premium</span>
+          <span className="text-neon">al instante</span>
         </motion.h1>
 
-        {/* Stars */}
-        <motion.div
-          className="flex items-center justify-center gap-1 mb-6"
+        <motion.p
+          className="text-[15px] md:text-lg text-muted-foreground mt-3 mb-5"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
+          transition={{ duration: 0.7, delay: 0.35 }}
         >
-          {[...Array(5)].map((_, i) => (
-            <Star key={i} className="w-5 h-5 fill-primary text-primary" />
-          ))}
-        </motion.div>
-
-        <motion.p
-          className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 font-body font-light"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-        >
-          Las mejores plataformas de streaming y herramientas digitales.
-          <br className="hidden sm:block" />
-          Cuentas 100% originales con activación inmediata.
+          Netflix, Disney+, HBO y más.
         </motion.p>
 
         <motion.div
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
-          initial={{ opacity: 0, y: 20 }}
+          className="flex items-center justify-center gap-3 flex-wrap"
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
+          transition={{ duration: 0.7, delay: 0.45 }}
         >
           <button
             onClick={scrollToCatalog}
-            className="group inline-flex items-center gap-3 px-8 py-4 bg-silver font-body font-bold rounded-xl hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 hover:scale-105 uppercase tracking-wider text-sm"
+            className="btn-cut bg-silver group inline-flex items-center gap-2 px-6 py-3 font-display text-base font-bold uppercase tracking-wider hover:scale-105 transition-transform"
           >
-            Ver Catálogo
-            <ChevronDown className="w-5 h-5 group-hover:translate-y-1 transition-transform" />
+            Ver catálogo
+            <ChevronDown className="w-5 h-5 group-hover:translate-y-0.5 transition-transform" />
           </button>
+          <a
+            href={`https://wa.me/${WHATSAPP_NUMBER}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-cut inline-flex items-center gap-2 px-6 py-3 bg-secondary text-[hsl(214,100%,90%)] font-display text-base font-bold uppercase tracking-wider ring-1 ring-inset ring-primary hover:bg-primary/20 transition-colors"
+          >
+            <MessageCircle className="w-5 h-5" />
+            WhatsApp
+          </a>
         </motion.div>
-      </div>
 
-      {/* Bottom gold line */}
-      <div className="absolute bottom-0 left-0 right-0">
-        <div className="h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
-        <div className="h-32 bg-gradient-to-t from-background to-transparent" />
+        <div className="grid grid-cols-3 mt-6 mx-auto max-w-md rounded-2xl border border-primary/25 bg-card overflow-hidden">
+          {puntos.map(({ icon: Icon, texto }) => (
+            <div key={texto} className="py-3 px-1 text-[11.5px] sm:text-xs font-semibold text-[hsl(214,40%,86%)] border-r border-primary/25 last:border-r-0 whitespace-pre-line leading-tight">
+              <Icon className="w-[22px] h-[22px] mx-auto mb-1.5 text-primary drop-shadow-[0_0_6px_hsl(217,100%,56%)]" />
+              {texto}
+            </div>
+          ))}
+        </div>
+
+        {logos.length > 0 && (
+          <div className="flex gap-2.5 justify-center overflow-hidden mt-5">
+            {logos.map((u) => (
+              <img key={u} src={u} alt="" loading="lazy" className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-[1.5px] border-primary/40 shrink-0" />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
