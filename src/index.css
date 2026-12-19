@@ -6,63 +6,63 @@
 
 @layer base {
   :root {
-    /* === PREMIUM BLACK & RED THEME === */
+    /* === PREMIUM BLACK & ELECTRIC BLUE THEME (combina con el logo) === */
     /* Easy to customize: change these values */
-    --background: 0 0% 5%;
-    --foreground: 0 0% 95%;
+    --background: 222 45% 4%;
+    --foreground: 214 30% 96%;
 
-    --card: 0 0% 8%;
-    --card-foreground: 0 0% 95%;
+    --card: 222 38% 7%;
+    --card-foreground: 214 30% 96%;
 
-    --popover: 0 0% 8%;
-    --popover-foreground: 0 0% 95%;
+    --popover: 222 38% 7%;
+    --popover-foreground: 214 30% 96%;
 
-    --primary: 0 100% 50%;
-    /* Purer, brighter red */
+    --primary: 217 100% 56%;
+    /* Azul eléctrico del logo */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 12%;
-    --secondary-foreground: 0 0% 90%;
+    --secondary: 222 32% 11%;
+    --secondary-foreground: 214 25% 90%;
 
-    --muted: 0 0% 12%;
-    --muted-foreground: 0 0% 60%;
+    --muted: 222 32% 11%;
+    --muted-foreground: 218 16% 64%;
 
-    --accent: 0 100% 50%;
+    --accent: 217 100% 56%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 0 100% 30%;
-    /* More intense dark red border */
-    --input: 0 0% 15%;
-    --ring: 0 100% 50%;
+    --border: 217 85% 30%;
+    /* Borde azul oscuro */
+    --input: 222 30% 15%;
+    --ring: 217 100% 56%;
 
     --radius: 0.75rem;
 
     /* === CUSTOM PREMIUM TOKENS === */
-    --gold: 0 100% 50%;
-    --gold-light: 0 100% 65%;
-    /* Brighter red highlight */
-    --gold-dark: 0 100% 35%;
-    /* Deeper red shadow */
-    --surface: 0 0% 10%;
-    --surface-hover: 0 0% 14%;
+    --gold: 217 100% 56%;
+    --gold-light: 212 100% 68%;
+    /* Azul claro, el brillo del logo */
+    --gold-dark: 220 100% 40%;
+    /* Azul más profundo */
+    --surface: 222 36% 9%;
+    --surface-hover: 222 32% 13%;
 
-    --shadow-gold: 0 4px 25px -4px hsla(0, 100%, 50%, 0.4);
+    --shadow-gold: 0 4px 25px -4px hsla(217, 100%, 56%, 0.4);
     /* Stronger glow */
     --shadow-card: 0 8px 32px -8px hsla(0, 0%, 0%, 0.8);
-    --gradient-gold: linear-gradient(135deg, hsl(0, 100%, 50%), hsl(0, 100%, 65%));
-    --gradient-dark: linear-gradient(180deg, hsl(0, 0%, 6%), hsl(0, 0%, 2%));
+    --gradient-gold: linear-gradient(135deg, hsl(217, 100%, 56%), hsl(212, 100%, 68%));
+    --gradient-dark: linear-gradient(180deg, hsl(222, 45%, 6%), hsl(222, 50%, 2%));
 
-    --sidebar-background: 0 0% 6%;
-    --sidebar-foreground: 0 0% 95%;
-    --sidebar-primary: 0 100% 50%;
+    --sidebar-background: 222 45% 5%;
+    --sidebar-foreground: 214 30% 96%;
+    --sidebar-primary: 217 100% 56%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 0 0% 12%;
-    --sidebar-accent-foreground: 0 0% 95%;
-    --sidebar-border: 0 100% 30%;
-    --sidebar-ring: 0 100% 50%;
+    --sidebar-accent: 222 32% 11%;
+    --sidebar-accent-foreground: 214 30% 96%;
+    --sidebar-border: 217 85% 30%;
+    --sidebar-ring: 217 100% 56%;
   }
 }
 
@@ -88,30 +88,30 @@
 
 @layer utilities {
   .text-gradient-gold {
-    background: linear-gradient(135deg, hsl(0, 100%, 50%), hsl(0, 100%, 65%));
+    background: linear-gradient(135deg, hsl(217, 100%, 56%), hsl(212, 100%, 68%));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
   .border-gold {
-    border-color: hsl(0, 100%, 30%);
+    border-color: hsl(217, 85%, 30%);
   }
 
   .border-gold-bright {
-    border-color: hsl(0, 100%, 50%);
+    border-color: hsl(217, 100%, 56%);
   }
 
   .bg-surface {
-    background-color: hsl(0, 0%, 10%);
+    background-color: hsl(222, 36%, 9%);
   }
 
   .bg-surface-hover {
-    background-color: hsl(0, 0%, 14%);
+    background-color: hsl(222, 32%, 13%);
   }
 
   .shadow-gold {
-    box-shadow: 0 4px 25px -4px hsla(0, 100%, 50%, 0.5);
+    box-shadow: 0 4px 25px -4px hsla(217, 100%, 56%, 0.5);
     /* Stronger glow for utilities */
   }
 
@@ -120,7 +120,7 @@
   }
 
   .glow-gold {
-    box-shadow: 0 0 25px -2px hsla(0, 100%, 50%, 0.6);
+    box-shadow: 0 0 25px -2px hsla(217, 100%, 56%, 0.6);
   }
 }
 
@@ -130,14 +130,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: hsl(0, 0%, 5%);
+  background: hsl(222, 45%, 4%);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: hsl(0, 100%, 30%);
+  background: hsl(217, 85%, 30%);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(0, 100%, 50%);
+  background: hsl(217, 100%, 56%);
 }
