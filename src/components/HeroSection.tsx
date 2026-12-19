@@ -1,11 +1,10 @@
 import { motion } from "framer-motion";
-import { ChevronDown, Zap, ShieldCheck, Headphones, MessageCircle } from "lucide-react";
 import { BUSINESS_NAME, WHATSAPP_NUMBER, products } from "@/data/products";
 
 const puntos = [
-  { icon: Zap, texto: "Entrega\nen minutos" },
-  { icon: ShieldCheck, texto: "100%\noriginales" },
-  { icon: Headphones, texto: "Soporte\nWhatsApp" },
+  { grande: "Minutos", chico: "Entrega" },
+  { grande: "100%", chico: "Originales" },
+  { grande: "WhatsApp", chico: "Soporte" },
 ];
 
 // Los logos redondos salen de las imágenes del catálogo (una por plataforma).
@@ -60,10 +59,9 @@ const HeroSection = () => {
         >
           <button
             onClick={scrollToCatalog}
-            className="btn-cut bg-silver group inline-flex items-center gap-2 px-6 py-3 font-display text-base font-bold uppercase tracking-wider hover:scale-105 transition-transform"
+            className="btn-cut bg-silver inline-flex items-center gap-2 px-6 py-3 font-display text-base font-bold uppercase tracking-wider hover:scale-105 transition-transform"
           >
             Ver catálogo
-            <ChevronDown className="w-5 h-5 group-hover:translate-y-0.5 transition-transform" />
           </button>
           <a
             href={`https://wa.me/${WHATSAPP_NUMBER}`}
@@ -71,16 +69,15 @@ const HeroSection = () => {
             rel="noopener noreferrer"
             className="btn-cut inline-flex items-center gap-2 px-6 py-3 bg-secondary text-[hsl(214,100%,90%)] font-display text-base font-bold uppercase tracking-wider ring-1 ring-inset ring-primary hover:bg-primary/20 transition-colors"
           >
-            <MessageCircle className="w-5 h-5" />
             WhatsApp
           </a>
         </motion.div>
 
         <div className="grid grid-cols-3 mt-6 mx-auto max-w-md rounded-2xl border border-primary/25 bg-card overflow-hidden">
-          {puntos.map(({ icon: Icon, texto }) => (
-            <div key={texto} className="py-3 px-1 text-[11.5px] sm:text-xs font-semibold text-[hsl(214,40%,86%)] border-r border-primary/25 last:border-r-0 whitespace-pre-line leading-tight">
-              <Icon className="w-[22px] h-[22px] mx-auto mb-1.5 text-primary drop-shadow-[0_0_6px_hsl(217,100%,56%)]" />
-              {texto}
+          {puntos.map(({ grande, chico }) => (
+            <div key={chico} className="py-3 px-1 border-r border-primary/25 last:border-r-0 leading-none">
+              <div className="font-display italic font-bold text-xl sm:text-2xl uppercase text-neon">{grande}</div>
+              <div className="text-[11.5px] sm:text-xs font-semibold text-muted-foreground mt-1.5 uppercase tracking-wider">{chico}</div>
             </div>
           ))}
         </div>
