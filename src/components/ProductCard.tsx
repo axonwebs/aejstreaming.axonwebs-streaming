@@ -97,7 +97,7 @@ const ProductCard = ({ product, index }: ProductCardProps) => {
 
               <button
                 onClick={() => addItem(product)}
-                className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-r from-primary to-gold-light text-primary-foreground hover:scale-105 hover:shadow-lg hover:shadow-primary/25 transition-all duration-300"
+                className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-silver hover:scale-105 hover:shadow-lg hover:shadow-primary/25 transition-all duration-300"
               >
                 <Plus className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
