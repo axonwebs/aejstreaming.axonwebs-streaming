@@ -29,11 +29,11 @@ const CartPanel = () => {
       {/* Floating cart button (mobile) */}
       <button
         onClick={() => setIsCartOpen(true)}
-        className="fixed bottom-6 right-6 z-40 lg:hidden flex items-center gap-2 px-5 py-3 bg-primary text-primary-foreground rounded-full shadow-lg shadow-primary/25 font-body font-semibold"
+        className="fixed bottom-6 right-6 z-40 lg:hidden flex items-center gap-2 px-5 py-3 bg-silver rounded-full shadow-lg shadow-primary/25 font-body font-semibold"
       >
         <ShoppingCart className="w-5 h-5" />
         {totalItems > 0 && (
-          <span className="flex items-center justify-center w-6 h-6 rounded-full bg-primary-foreground text-primary text-sm font-bold">
+          <span className="flex items-center justify-center w-6 h-6 rounded-full bg-primary text-primary-foreground text-sm font-bold">
             {totalItems}
           </span>
         )}
