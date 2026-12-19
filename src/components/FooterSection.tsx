@@ -1,4 +1,3 @@
-import { MessageCircle } from "lucide-react";
 import { BUSINESS_NAME, WHATSAPP_NUMBER } from "@/data/products";
 
 // +57 313 821 5119 a partir del número de config.js (código de país + 10 dígitos).
@@ -17,7 +16,6 @@ const FooterSection = () => {
           rel="noopener noreferrer"
           className="btn-cut inline-flex items-center gap-2 px-7 py-3 bg-[#1fb455] hover:bg-[#19a04b] text-white font-display text-base font-bold uppercase tracking-wider transition-colors"
         >
-          <MessageCircle className="w-5 h-5" />
           Pedir por WhatsApp
         </a>
         {numeroBonito(WHATSAPP_NUMBER) && <p className="text-xs text-muted-foreground mt-3">{numeroBonito(WHATSAPP_NUMBER)}</p>}

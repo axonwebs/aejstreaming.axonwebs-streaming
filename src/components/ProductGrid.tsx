@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { Layers } from "lucide-react";
 import { products, COMBO_DISCOUNT_PER_ITEM, formatPrice } from "@/data/products";
 import ProductCard from "./ProductCard";
 
@@ -41,7 +40,6 @@ const ProductGrid = () => {
 
           {COMBO_DISCOUNT_PER_ITEM > 0 && (
             <div className="flex items-center gap-3 px-4 py-2.5 mb-5 rounded-xl bg-gradient-to-r from-primary/25 to-card border border-primary/40 text-[13px] sm:text-sm font-semibold">
-              <Layers className="w-5 h-5 text-primary shrink-0" />
               <span>
                 Arma tu combo: <span className="text-primary">−{formatPrice(COMBO_DISCOUNT_PER_ITEM)} por cada extra</span>
               </span>

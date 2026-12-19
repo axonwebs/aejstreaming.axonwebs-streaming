@@ -1,11 +1,10 @@
 import { motion } from "framer-motion";
-import { Zap, ShieldCheck, Headphones, Timer } from "lucide-react";
 
 const benefits = [
-  { icon: Zap, title: "Entrega al instante", desc: "En minutos." },
-  { icon: ShieldCheck, title: "100% originales", desc: "Con garantía." },
-  { icon: Headphones, title: "Soporte real", desc: "Por WhatsApp." },
-  { icon: Timer, title: "Respuesta rápida", desc: "Menos de 30 min." },
+  { title: "Entrega al instante", desc: "En minutos." },
+  { title: "100% originales", desc: "Con garantía." },
+  { title: "Soporte real", desc: "Por WhatsApp." },
+  { title: "Respuesta rápida", desc: "Menos de 30 min." },
 ];
 
 const BenefitsSection = () => {
@@ -25,11 +24,11 @@ const BenefitsSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="text-center px-3 py-5 rounded-2xl bg-gradient-to-b from-[hsl(222,45%,13%)] to-card border border-primary/25"
+              className="text-left px-4 py-4 rounded-none [clip-path:polygon(0_0,calc(100%-14px)_0,100%_14px,100%_100%,0_100%)] bg-gradient-to-b from-[hsl(222,45%,13%)] to-card border border-primary/25"
             >
-              <div className="icon-neon w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-3 rounded-full flex items-center justify-center text-white">
-                <b.icon className="w-7 h-7 sm:w-8 sm:h-8" />
-              </div>
+              <span className="font-display italic font-bold text-5xl sm:text-6xl leading-none text-neon block mb-2">
+                {String(i + 1).padStart(2, "0")}
+              </span>
               <h3 className="font-display text-lg sm:text-xl font-bold uppercase leading-none">{b.title}</h3>
               <p className="text-[13px] text-muted-foreground mt-1.5">{b.desc}</p>
             </motion.div>
