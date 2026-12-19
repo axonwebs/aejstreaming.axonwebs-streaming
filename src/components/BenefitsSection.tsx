@@ -1,65 +1,41 @@
 import { motion } from "framer-motion";
-import { Zap, Shield, Headphones, Clock, Award } from "lucide-react";
+import { Zap, ShieldCheck, Headphones, Timer } from "lucide-react";
 
 const benefits = [
-  { icon: Zap, title: "Activación Inmediata", desc: "Recibe tu acceso en minutos después de confirmar tu pedido" },
-  { icon: Shield, title: "Compra Segura", desc: "Transacciones protegidas y soporte garantizado" },
-  { icon: Headphones, title: "Soporte WhatsApp", desc: "Atención personalizada y rápida por WhatsApp" },
-  { icon: Clock, title: "Atención Rápida", desc: "Respuesta en menos de 30 minutos en horario laboral" },
-  { icon: Award, title: "Catálogo Premium", desc: "Las mejores plataformas de streaming y productividad" },
+  { icon: Zap, title: "Entrega al instante", desc: "En minutos." },
+  { icon: ShieldCheck, title: "100% originales", desc: "Con garantía." },
+  { icon: Headphones, title: "Soporte real", desc: "Por WhatsApp." },
+  { icon: Timer, title: "Respuesta rápida", desc: "Menos de 30 min." },
 ];
 
 const BenefitsSection = () => {
   return (
-    <section id="beneficios" className="py-24 px-4 relative overflow-hidden">
-      {/* Gold line separator top */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
-      
-      {/* Subtle background pattern */}
-      <div className="absolute inset-0 opacity-[0.02]">
-        <div className="absolute top-1/4 left-0 w-full h-px bg-primary" />
-        <div className="absolute top-2/4 left-0 w-full h-px bg-primary" />
-        <div className="absolute top-3/4 left-0 w-full h-px bg-primary" />
-      </div>
+    <section id="beneficios" className="pt-12 pb-4 px-4 scroll-mt-20">
+      <div className="max-w-7xl mx-auto">
+        <h2 className="font-display text-4xl md:text-5xl font-bold italic uppercase flex items-center gap-4 mb-5">
+          Por qué AEJ
+          <span className="flex-1 h-0.5 bg-gradient-to-r from-primary to-transparent" />
+        </h2>
 
-      <div className="max-w-6xl mx-auto relative z-10">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <h2 className="font-display text-3xl md:text-5xl font-bold mb-4">
-            ¿Por qué <span className="text-gradient-gold">elegirnos</span>?
-          </h2>
-          <p className="text-muted-foreground font-body max-w-xl mx-auto">
-            Servicio confiable, rápido y premium para todos tus servicios digitales
-          </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
           {benefits.map((b, i) => (
             <motion.div
               key={b.title}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="group flex flex-col items-center text-center p-6 rounded-2xl border border-primary/10 bg-card hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300"
+              transition={{ duration: 0.5, delay: i * 0.08 }}
+              className="text-center px-3 py-5 rounded-2xl bg-gradient-to-b from-[hsl(222,45%,13%)] to-card border border-primary/25"
             >
-              <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform border border-primary/20">
-                <b.icon className="w-6 h-6 text-primary" />
+              <div className="icon-neon w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-3 rounded-full flex items-center justify-center text-white">
+                <b.icon className="w-7 h-7 sm:w-8 sm:h-8" />
               </div>
-              <h3 className="font-display text-base font-semibold mb-2">{b.title}</h3>
-              <p className="text-sm text-muted-foreground font-body leading-relaxed">{b.desc}</p>
+              <h3 className="font-display text-lg sm:text-xl font-bold uppercase leading-none">{b.title}</h3>
+              <p className="text-[13px] text-muted-foreground mt-1.5">{b.desc}</p>
             </motion.div>
           ))}
         </div>
       </div>
-
-      {/* Gold line separator bottom */}
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
     </section>
   );
 };
